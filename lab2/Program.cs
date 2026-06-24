@@ -1,5 +1,4 @@
-﻿// ========== Задание 2. Класс Binary1 ==========
-using System;
+﻿using System;
 
 namespace BinaryTask
 {
@@ -12,12 +11,17 @@ namespace BinaryTask
         {
             if (string.IsNullOrWhiteSpace(binaryNumber))
                 throw new ArgumentException("Пустая строка");
+
             string[] parts = binaryNumber.Split('.');
             if (parts.Length > 2)
                 throw new ArgumentException("Некорректный формат двоичного числа");
 
             integerPart = parts[0];
             fractionalPart = (parts.Length == 2) ? parts[1] : "";
+
+            // ★ Новая проверка: целая часть обязательна ★
+            if (string.IsNullOrEmpty(integerPart))
+                throw new ArgumentException("Целая часть не может быть пустой");
 
             if (!IsBinary(integerPart) || !IsBinary(fractionalPart))
                 throw new ArgumentException("Строка содержит недвоичные символы (только 0 и 1)");
